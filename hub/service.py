@@ -1,3 +1,4 @@
+
 """Service facade used by both the FastAPI backend and the Streamlit dashboard."""
 from __future__ import annotations
 
@@ -35,8 +36,47 @@ class HubService:
 
     # ------------------------------------------------------------------ users / auth
     def _ensure_admin(self) -> None:
-        if not self.db.one("SELECT id FROM users LIMIT 1"):
-            self.create_user(self.s.admin_user, self.s.admin_password, "admin", actor="system")
+        """Create the configured admin if missing; optionally reset its password.
+
+        Password reset is controlled by HUB_RESET_ADMIN_PASSWORD. Keep that
+        setting false except during a deliberate, temporary recovery.
+        """
+        admin = self.db.one(
+            "SELECT id FROM users WHERE username=?",
+            (self.s.admin_user,),
+        )
+
+        reset_enabled = (
+            str(getattr(self.s, "reset_admin_password", "false"))
+            .strip()
+            .lower()
+            in ("1", "true", "yes")
+        )
+
+        if admin and reset_enabled:
+            password_hash, salt = auth.hash_password(self.s.admin_password)
+            self.db.execute(
+                """
+                UPDATE users
+                SET password_hash=?, salt=?, role='admin'
+                WHERE username=?
+                """,
+                (password_hash, salt, self.s.admin_user),
+            )
+            self.audit(
+                "system",
+                "reset_admin_password",
+                f"Admin password reset for {self.s.admin_user}",
+            )
+            return
+
+        if not admin:
+            self.create_user(
+                self.s.admin_user,
+                self.s.admin_password,
+                "admin",
+                actor="system",
+            )
 
     def create_user(self, username: str, password: str, role: str, actor: str = "admin") -> None:
         username = username.strip()
