@@ -1,0 +1,18 @@
+question,expected_doc,expected_keywords,answerable
+What is the minimum attendance required to write the end-semester exam?,Academic_Regulations,75%,1
+How much is the condonation fee for low attendance?,Academic_Regulations,Rs. 500,1
+What CGPA is required to graduate?,Academic_Regulations,5.0,1
+How many credits are needed to complete the B.Tech programme?,Academic_Regulations,160 credits,1
+What is the revaluation fee per paper?,Academic_Regulations,Rs. 1000,1
+What is the penalty for ragging?,Student_Handbook,expulsion,1
+Who is eligible for the merit scholarship?,Student_Handbook,9.0,1
+What CGPA is needed to attend campus placements?,Student_Handbook,7.0,1
+What are the library opening hours?,Library_Manual,8:30 AM,1
+How many books can a postgraduate student borrow?,Library_Manual,6 books,1
+What is the overdue fine per day for library books?,Library_Manual,Rs. 2,1
+What time is the hostel curfew for boys?,Hostel_and_Transport_Policy,10:00 PM,1
+What is the monthly mess fee?,Hostel_and_Transport_Policy,"Rs. 3,800",1
+How many casual leave days do staff get per year?,Staff_Leave_Policy,12 days,1
+What is on the cafeteria menu this Friday?,,,0
+Who won the cricket world cup in 2011?,,,0
+What is the tuition fee for the MBA programme?,,,0

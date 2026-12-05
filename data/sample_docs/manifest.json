@@ -1,0 +1,27 @@
+[
+  {
+    "file": "Academic_Regulations.pdf",
+    "category": "Academics",
+    "min_role": "student"
+  },
+  {
+    "file": "Student_Handbook.docx",
+    "category": "Student Affairs",
+    "min_role": "student"
+  },
+  {
+    "file": "Library_Manual.txt",
+    "category": "Library",
+    "min_role": "student"
+  },
+  {
+    "file": "Hostel_and_Transport_Policy.txt",
+    "category": "Campus Services",
+    "min_role": "student"
+  },
+  {
+    "file": "Staff_Leave_Policy.txt",
+    "category": "Human Resources",
+    "min_role": "staff"
+  }
+]

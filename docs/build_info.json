@@ -1,0 +1,9 @@
+{
+  "embedder": "hashing:4096",
+  "answer_mode": "extractive",
+  "tests": {
+    "total": 40,
+    "failed": 0,
+    "skipped": 0
+  }
+}
